@@ -1,0 +1,2 @@
+- [ ] Replace placeholder divs in the 4 memory cards with img tags for img1.jpeg, img2.jpeg, img3.jpeg, img4.jpeg
+- [ ] Update CSS for .card-img class to properly display images (remove background gradient, flex centering, and add object-fit: cover)

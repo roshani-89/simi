@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Yaar 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        p {
+            font-size: 1.3em;
+            color: #555;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .no-btn {
+            background: #ff6b6b;
+            color: white;
+            position: relative;
+        }
+
+        /* Memory Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            animation: cardAppear 0.6s ease-out backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        /* Letter Page */
+        .letter {
+            background: #fff9e6;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+            text-align: left;
+            line-height: 2;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            animation: letterUnfold 1s ease-out;
+        }
+
+        @keyframes letterUnfold {
+            from {
+                transform: rotateX(-90deg);
+                opacity: 0;
+            }
+            to {
+                transform: rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        .letter::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            right: 20px;
+            font-size: 3em;
+            animation: spin 2s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .letter p {
+            margin: 15px 0;
+            color: #333;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 30px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1: Initial Sorry -->
+        <div class="page active" id="page1">
+            <div class="emoji">😢</div>
+            <h1>Sorry Yaar!</h1>
+            <p>Mujhse galti ho gayi... 🥺</p>
+            <p>Please mujhe maaf kar de na! 💔</p>
+            <p>sorry na yrr tu to best friend hai na meri kutti...</p>
+            <div class="button-container">
+                <button class="yes-btn" onclick="goToPage2()">Sorry, Baba! Aage dekh le kuch hai</button>
+                <button class="no-btn" id="noBtn">Nahi Dekhna</button>
+            </div>
+        </div>
+
+        <!-- Page 2: Second Sorry -->
+        <div class="page" id="page2">
+            <div class="emoji">🥺</div>
+            <h1>Sorry Meri Galti Thi Yaar!</h1>
+            <p>Maaf kar de na please! 💕</p>
+            <p>Hum best friends hain na...</p>
+            <p>Best friends kabhi gussa nahi rakhte! 🤗</p>
+            <p>Dekh le kitna kuch prepare kiya hai maine tere liye! ✨</p>
+            <div class="button-container">
+                <button class="yes-btn" onclick="goToPage3()">Click kar de ab! 💖</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Memory Cards -->
+        <div class="page" id="page3">
+            <h1>Hamari Memories 💫</h1>
+            <p>Dekh kitne special moments hain hamare! 😊</p>
+            <div class="cards-container">
+                <div class="card">
+                    <img class="card-img" src="img1.jpeg" alt="First memory">
+                    <h3>yrr sorry</h3>
+                    <p>Jab pehli baar mile the, tab se best friends! Wo din kitna special tha! 🌟</p>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="img2.jpeg" alt="Second memory">
+                    <h3>please</h3>
+                    <p>Har birthday ek dusre ke saath celebrate kiya! Memories forever! 🎂</p>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="img3.jpeg" alt="Third memory">
+                    <h3>oyeee</h3>
+                    <p>Kitni masti ki hai humne! Wo pagalpanti yaad hai? 😄</p>
+                </div>
+                <div class="card">
+                    <img class="card-img" src="img4.jpeg" alt="Fourth memory">
+                    <h3>bss kr de na</h3>
+                    <p>Har mushkil mein saath diya! Tu mera real best friend hai! 🤗</p>
+                </div>
+            </div>
+            <div class="button-container">
+                <button class="yes-btn" onclick="goToPage4()">Next - Ek Special Letter! 💌</button>
+            </div>
+        </div>
+
+        <!-- Page 4: Letter -->
+        <div class="page" id="page4">
+            <div class="letter">
+                <h2 style="text-align: center; color: #667eea;">Meri Taraf Se... 💌</h2>
+                <p>Dear Best Friend,</p>
+                <p>sorry yr maf kr de naa plese ,, aise dosti mt tod naa jaan yrr ho gti glti sorry💖</p>
+                <p>Jo galti hui hai uske liye sachme sorry! I promise aage se aisa nahi hoga. Tere saath jo moments spend kiye hain wo sabse precious hain mere liye.</p>
+                <p>Tu gussa mat reh yaar! Hum dono saath mein hain na, aur hamesha rahenge! Best friends forever! 🌟</p>
+                <p>I love you yaar (as a best friend obviously! 😄)</p>
+                <p>Ab maaf kar de please! sorry naa 🥺</p>
+                <div class="signature">- Tera Best Friend humesha ❤️</div>
+            </div>
+            <div class="button-container" style="margin-top: 30px;">
+                <button class="yes-btn" onclick="finalMessage()">Maaf Kar Diya! 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Create sparkles
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        // Moving No button
+        const noBtn = document.getElementById('noBtn');
+        let moveCount = 0;
+
+        noBtn.addEventListener('mouseenter', function() {
+            moveCount++;
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            this.style.position = 'fixed';
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+            
+            if (moveCount >= 5) {
+                this.innerHTML = 'Thik hai, Sorry dekh le! 😊';
+                setTimeout(() => goToPage2(), 1000);
+            }
+        });
+
+        // Page navigation
+        function goToPage2() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+            createSparkle(window.innerWidth/2, window.innerHeight/2);
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+        }
+
+        function goToPage4() {
+            document.getElementById('page3').classList.remove('active');
+            document.getElementById('page4').classList.add('active');
+        }
+
+        function finalMessage() {
+            alert('Yay! Thank you so much! 🎉💖\n\nTu best hai yaar! Love you! 🤗\n\nBest Friends Forever! 💕');
+            // Create celebration effect
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createSparkle(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+                }, i * 100);
+            }
+        }
+
+        // Click sparkles
+        document.addEventListener('click', function(e) {
+            createSparkle(e.clientX, e.clientY);
+        });
+    </script>
+</body>
+</html>
